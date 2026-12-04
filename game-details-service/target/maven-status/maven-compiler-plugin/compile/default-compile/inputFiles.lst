@@ -1,0 +1,8 @@
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/GameDetailsServiceApplication.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/controller/GameDetailsController.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/controller/GameListController.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/entity/Game.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/entity/GameDetails.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/repository/GameDetailsRepository.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/repository/GameRepository.java
+/home/mayur_patil/Documents/code/Can-My-PC-Run-It/game-details-service/src/main/java/com/example/gamedetails/service/GameListService.java

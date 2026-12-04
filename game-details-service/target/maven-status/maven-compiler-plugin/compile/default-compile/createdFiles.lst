@@ -1,0 +1,8 @@
+com/example/gamedetails/repository/GameRepository.class
+com/example/gamedetails/entity/Game.class
+com/example/gamedetails/repository/GameDetailsRepository.class
+com/example/gamedetails/service/GameListService.class
+com/example/gamedetails/controller/GameListController.class
+com/example/gamedetails/controller/GameDetailsController.class
+com/example/gamedetails/entity/GameDetails.class
+com/example/gamedetails/GameDetailsServiceApplication.class

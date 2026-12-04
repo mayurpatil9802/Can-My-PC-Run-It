@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: can-my-pc-run-it-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: qwerty
+      MYSQL_DATABASE: GameFlit
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  games-service:
+    build:
+      context: ./games-service
+      dockerfile: Dockerfile
+    container_name: games-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/GameFlit?useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: qwerty
+      GAMES_APPID_DATA_PATH: /data/games_appid.json
+    volumes:
+      - ./games_appid.json:/data/games_appid.json:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  game-details-service:
+    build:
+      context: ./game-details-service
+      dockerfile: Dockerfile
+    container_name: game-details-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/GameFlit?useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: qwerty
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  ui-service:
+    build:
+      context: ./ui-service
+      dockerfile: Dockerfile
+    container_name: ui-service
+    ports:
+      - "8080:8080"
+    environment:
+      GAMES_SERVICE_URL: http://games-service:8081
+      GAME_DETAILS_SERVICE_URL: http://game-details-service:8082
+    depends_on:
+      - games-service
+      - game-details-service
+
+volumes:
+  mysql-data:

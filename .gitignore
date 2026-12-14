@@ -1,5 +1,7 @@
 /.github/
 /.idea/
 /.vscode/
-/chatbot-service/target/
+chatbot-service/target/
 */target/
+/target/
+/chatbot-service/target/

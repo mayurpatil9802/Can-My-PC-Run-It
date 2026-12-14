@@ -6,3 +6,4 @@ chatbot-service/target/
 /target/
 /chatbot-service/target/
 .idea
+/steam-game-catalog-react-v2/node_modules/

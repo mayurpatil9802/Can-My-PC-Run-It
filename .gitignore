@@ -1,9 +1,16 @@
 /.github/
 /.idea/
 /.vscode/
-chatbot-service/target/
-*/target/
-/target/
-/chatbot-service/target/
-.idea
-/steam-game-catalog-react-v2/node_modules/
+
+# Java build output
+target/
+
+# Frontend dependencies and generated output
+node_modules/
+dist/
+
+# Local environment and generated logs
+.env
+.env.*
+!.env.example
+*.log

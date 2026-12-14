@@ -1,11 +1,28 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { Gamepad2, Search } from 'lucide-react';
+import { Bot, Gamepad2, Search } from 'lucide-react';
 import GameListItem from './components/GameListItem';
 import GameDetailView from './components/GameDetailView';
-import { fetchSteamGames, fetchGameDetail } from './services/gamesApi';
+import ChatBot from './components/ChatBot';
+import { fetchSteamGames } from './services/gamesApi';
 import { checkUserPcAgainstGame } from './utils/steamParser';
 
+function isChatbotOnlyUrl() {
+  if (typeof window === 'undefined') return false;
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return (
+    hash === '#/chatbot' ||
+    hash === '#chatbot' ||
+    path.endsWith('/chatbot') ||
+    params.get('view') === 'chatbot'
+  );
+}
+
 export default function App() {
+  const [chatbotOnly, setChatbotOnly] = useState(isChatbotOnlyUrl);
+  const [chatOpen, setChatOpen] = useState(false);
+
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -13,12 +30,6 @@ export default function App() {
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
 
-  // Selected game detail fetched from backend API
-  const [detailGame, setDetailGame] = useState(null);
-  const [detailLoading, setDetailLoading] = useState(false);
-  const [detailError, setDetailError] = useState('');
-
-  // User PC specs for compatibility badge & detail check
   const [userPc, setUserPc] = useState({
     os: 'windows',
     ramGb: 16,
@@ -27,6 +38,22 @@ export default function App() {
   });
 
   useEffect(() => {
+    const syncUrlMode = () => setChatbotOnly(isChatbotOnlyUrl());
+    window.addEventListener('hashchange', syncUrlMode);
+    window.addEventListener('popstate', syncUrlMode);
+    return () => {
+      window.removeEventListener('hashchange', syncUrlMode);
+      window.removeEventListener('popstate', syncUrlMode);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Skip fetching catalog data when the user opens only the chatbot URL
+    if (chatbotOnly) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     fetchSteamGames()
       .then((list) => {
@@ -45,33 +72,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
-
-  // Fetch full detail for the currently selected game from the backend
-  useEffect(() => {
-    if (!selectedAppId) {
-      setDetailGame(null);
-      setDetailLoading(false);
-      setDetailError('');
-      return;
-    }
-    setDetailGame(null);
-    setDetailLoading(true);
-    setDetailError('');
-    fetchGameDetail(selectedAppId)
-      .then((detail) => {
-        if (!detail) {
-          setDetailError('Game detail not found');
-        }
-        setDetailGame(detail || null);
-        setDetailLoading(false);
-      })
-      .catch((err) => {
-        setDetailError(err.message || 'Failed to load game detail');
-        setDetailLoading(false);
-        setDetailGame(null);
-      });
-  }, [selectedAppId]);
+  }, [chatbotOnly]);
 
   const handleChangePc = (field, value) => {
     setUserPc((prev) => ({ ...prev, [field]: value }));
@@ -90,20 +91,32 @@ export default function App() {
     });
   }, [games, deferredSearch]);
 
-  const localSelectedGame = useMemo(() => {
+  const selectedGame = useMemo(() => {
     if (!selectedAppId) return null;
-    return (
-      games.find((g) => (g.steam_appid ?? g.name) === selectedAppId) || null
-    );
+    return games.find((g) => (g.steam_appid ?? g.name) === selectedAppId) || null;
   }, [games, selectedAppId]);
-
-  // Prefer backend-fetched detail; fall back to local catalog match while loading
-  const selectedGame = detailGame ?? localSelectedGame;
 
   const selectedCompat = useMemo(() => {
     if (!selectedGame) return null;
     return checkUserPcAgainstGame(selectedGame, userPc);
   }, [selectedGame, userPc]);
+
+  const exitStandaloneChatbot = () => {
+    window.location.hash = '';
+    setChatbotOnly(false);
+  };
+
+  // Dedicated chatbot-only view when user visits #/chatbot, /chatbot, or ?view=chatbot
+  if (chatbotOnly) {
+    return (
+      <ChatBot
+        standalone
+        onExitStandalone={exitStandaloneChatbot}
+      />
+    );
+  }
+
+  const standaloneChatbotUrl = `${window.location.origin}${window.location.pathname}#/chatbot`;
 
   return (
     <div className="min-h-screen bg-[#07090f] text-slate-100">
@@ -124,15 +137,34 @@ export default function App() {
             </div>
           </div>
 
-          <span className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-300">
-            {games.length} Games
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="hidden rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-300 sm:inline-block">
+              {games.length} Games
+            </span>
+
+            <a
+              href="#/chatbot"
+              title="Open standalone chatbot URL"
+              className="hidden rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-slate-300 hover:border-cyan-400 hover:text-cyan-300 md:inline-block"
+            >
+              #/chatbot
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setChatOpen((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400 sm:text-sm"
+            >
+              <Bot className="h-4 w-4" />
+              <span>{chatOpen ? 'Close Chatbot' : 'Chatbot'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Master-Detail Layout */}
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Column: Game List (Header Image + Game Name) */}
+        {/* Left Column: Game List */}
         <aside className="space-y-3 lg:col-span-4">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -182,51 +214,32 @@ export default function App() {
           )}
         </aside>
 
-        {/* Right Column: All Data for Selected Game */}
+        {/* Right Column: Selected Game Details */}
         <section className="lg:col-span-8">
-          {detailLoading ? (
-            <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-[#0d111a] p-8 text-center">
-              <div className="animate-spin h-8 w-8 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full mb-3" />
-              <p className="text-xs text-slate-400">Loading game detail...</p>
-            </div>
-          ) : detailError ? (
-            <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-rose-500/40 bg-[#0d111a] p-8 text-center">
-              <p className="text-xs text-rose-300">{detailError}</p>
-              {selectedAppId && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDetailGame(null);
-                    setDetailLoading(true);
-                    setDetailError('');
-                    fetchGameDetail(selectedAppId)
-                      .then((d) => {
-                        setDetailGame(d || null);
-                        setDetailLoading(false);
-                      })
-                      .catch(() => {
-                        setDetailError('Failed to reload game detail');
-                        setDetailLoading(false);
-                        setDetailGame(null);
-                      });
-                  }}
-                  className="mt-2 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20"
-                >
-                  Retry
-                </button>
-              )}
-            </div>
-          ) : (
-            <GameDetailView
-              game={selectedGame}
-              userPc={userPc}
-              onChangePc={handleChangePc}
-              compat={selectedCompat}
-              onClose={() => setSelectedAppId(null)}
-            />
-          )}
+          <GameDetailView
+            game={selectedGame}
+            userPc={userPc}
+            onChangePc={handleChangePc}
+            compat={selectedCompat}
+            onClose={() => setSelectedAppId(null)}
+          />
         </section>
       </main>
+
+      {/* Slide-over Chatbot Drawer */}
+      {chatOpen && (
+        <div className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-[2px]">
+          <div className="h-full w-full max-w-md">
+            <ChatBot
+              selectedGame={selectedGame}
+              userPc={userPc}
+              standalone={false}
+              standaloneUrl={standaloneChatbotUrl}
+              onClose={() => setChatOpen(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

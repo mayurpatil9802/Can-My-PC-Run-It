@@ -52,7 +52,6 @@ const GameListItem = memo(function GameListItem({ game, isSelected, compat, onSe
           : 'border-slate-800/90 bg-[#0d111a] hover:border-slate-700 hover:bg-[#121824]'
       }`}
     >
-      {/* Header Image */}
       <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
         {game.header_image ? (
           <img
@@ -68,7 +67,6 @@ const GameListItem = memo(function GameListItem({ game, isSelected, compat, onSe
         )}
       </div>
 
-      {/* Game Name + Quick Metadata */}
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <h3
@@ -101,7 +99,6 @@ const GameListItem = memo(function GameListItem({ game, isSelected, compat, onSe
           )}
         </div>
 
-        {/* Platforms row */}
         <div className="mt-1.5 flex items-center gap-2 text-[11px] text-slate-500">
           {game.platforms?.windows && (
             <span className="inline-flex items-center gap-1 text-slate-300">

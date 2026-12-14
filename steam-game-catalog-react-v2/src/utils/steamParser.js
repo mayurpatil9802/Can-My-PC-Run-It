@@ -46,14 +46,12 @@ export function checkUserPcAgainstGame(game, userPc) {
   let failsMin = false;
   let belowRec = false;
 
-  // OS platform check
-  const osKey = userPc.os; // 'windows' | 'mac' | 'linux'
+  const osKey = userPc.os;
   if (game.platforms && game.platforms[osKey] === false) {
     failsMin = true;
     reasons.push(`Not marked supported on ${osKey.toUpperCase()}`);
   }
 
-  // Extract RAM in MB or GB from minimum text if present
   let reqRamMb = 0;
   const mbMatch = minRaw.match(/(\d+)\s*mb\s*ram/);
   const gbMatch = minRaw.match(/(\d+)\s*gb\s*ram/);
@@ -66,7 +64,6 @@ export function checkUserPcAgainstGame(game, userPc) {
     reasons.push(`RAM: Your ${userPc.ramGb} GB < Min ${(reqRamMb / 1024).toFixed(1)} GB`);
   }
 
-  // Extract Storage in GB from minimum text if present
   const storageMatch = minRaw.match(/(\d+)\s*gb\s*(available\s*space|hard\s*drive|ssd|storage)/i);
   const reqStorageGb = storageMatch ? Number(storageMatch[1]) : 0;
   if (reqStorageGb > 0 && Number(userPc.freeStorageGb) < reqStorageGb) {
@@ -74,7 +71,6 @@ export function checkUserPcAgainstGame(game, userPc) {
     reasons.push(`Storage: ${userPc.freeStorageGb} GB free < Min ${reqStorageGb} GB`);
   }
 
-  // Extract VRAM in MB from minimum text if present
   const vramMatch = minRaw.match(/(\d+)\s*mb\s*(video|vram|graphics)/i);
   const reqVramMb = vramMatch ? Number(vramMatch[1]) : 0;
   if (reqVramMb > 0 && Number(userPc.vramMb) < reqVramMb) {
@@ -82,7 +78,6 @@ export function checkUserPcAgainstGame(game, userPc) {
     reasons.push(`VRAM: ${userPc.vramMb} MB < Min ${reqVramMb} MB`);
   }
 
-  // Check if user has recommended specs when present
   const recRamGbMatch = recRaw.match(/(\d+)\s*gb\s*ram/);
   const recRamMbMatch = recRaw.match(/(\d+)\s*mb\s*ram/);
   const recRamMb = recRamGbMatch

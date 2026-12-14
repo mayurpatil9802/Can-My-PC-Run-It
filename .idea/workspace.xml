@@ -5,17 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="63e80360-d7dd-4c41-8122-abaec0d4a826" name="Changes" comment="new Chatbot UI">
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/.vite/deps/_metadata.json" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/.vite/deps/_metadata.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/App.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/GameDetailView.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/GameDetailView.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/GameListItem.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/GameListItem.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/data/sampleGames.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/data/sampleGames.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/services/gamesApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/services/gamesApi.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/utils/steamParser.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/utils/steamParser.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,6 +28,9 @@
     &quot;accountId&quot;: &quot;95b2101c-48f4-45c9-bfd1-354247eb1291&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/games-service/pom.xml" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 8
@@ -52,11 +45,12 @@
     &quot;Application.CanMyPcRunItApplication.executor&quot;: &quot;Debug&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
 }</component>
   <component name="TaskManager">

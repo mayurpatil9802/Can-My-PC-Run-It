@@ -1,17 +1,19 @@
-# Steam Game Catalog & Full Spec Viewer (React + Vite + Tailwind)
+# Steam Game Catalog & Standalone Chatbot (React + Vite + Tailwind)
 
-Designed specifically for Steam-style JSON records containing `name`, `header_image`, `pc_requirements`, `mac_requirements`, `linux_requirements`, `screenshots`, `genres`, `categories`, `platforms`, `price_overview`, `package_groups`, `ratings`, `metacritic`, `recommendations`, `supported_languages`, and `about_the_game` / `detailed_description`.
+Includes:
+- **Master-Detail Game Catalog**: Lists games by header image & title and displays full Steam JSON specs upon selection.
+- **Decoupled `<ChatBot />` Component (`src/components/ChatBot.jsx`)**:
+  - Opens in a slide-over drawer when clicking the **Chatbot** button in the catalog header.
+  - Renders standalone without loading the catalog when visiting `#/chatbot`, `/chatbot`, or `?view=chatbot`.
 
 ## Run Locally
 
 ```bash
-unzip steam-game-catalog-react-v2.zip
-cd steam-game-catalog-react-v2
+unzip steam-game-catalog-react-v3.zip
+cd steam-game-catalog-react-v3
 npm install
 npm run dev
 ```
 
-## Connect to Your Database / API
-
-1. Open `src/services/gamesApi.js`.
-2. Set `const USE_SAMPLE_DATA = false;` and point `VITE_GAMES_API_URL` (or the `/api` proxy in `vite.config.js`) to your backend endpoint.
+- Full Catalog + Drawer: `http://localhost:5173/`
+- Chatbot Only URL: `http://localhost:5173/#/chatbot`

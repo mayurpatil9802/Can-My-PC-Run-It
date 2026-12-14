@@ -1,4 +1,3 @@
-// Exact Steam-like JSON structure matching your database records
 export const SAMPLE_GAMES = [
   {
     name: 'Counter-Strike',

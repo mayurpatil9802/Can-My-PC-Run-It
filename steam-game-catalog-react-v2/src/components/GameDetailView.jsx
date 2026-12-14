@@ -25,7 +25,7 @@ export default function GameDetailView({
   onClose,
 }) {
   const [activeScreenshot, setActiveScreenshot] = useState(0);
-  const [reqTab, setReqTab] = useState('pc'); // 'pc' | 'mac' | 'linux'
+  const [reqTab, setReqTab] = useState('pc');
   const [showRawJson, setShowRawJson] = useState(false);
 
   useEffect(() => {
@@ -73,7 +73,6 @@ export default function GameDetailView({
           : undefined
       }
     >
-      {/* Top Hero Banner with Header Image & Name */}
       <div className="border-b border-slate-800/80 p-5 sm:p-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -112,7 +111,6 @@ export default function GameDetailView({
                 {game.short_description}
               </p>
 
-              {/* Key badges: Price, Metacritic, Recommendations, Required Age */}
               <div className="mt-3 flex flex-wrap items-center gap-2.5 text-xs">
                 <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono font-bold text-emerald-300">
                   {game.is_free
@@ -171,7 +169,6 @@ export default function GameDetailView({
         </div>
       </div>
 
-      {/* Body Sections */}
       <div className="space-y-6 p-5 sm:p-6">
         {showRawJson ? (
           <div>
@@ -184,10 +181,8 @@ export default function GameDetailView({
           </div>
         ) : (
           <>
-            {/* Quick PC Compatibility Tester */}
             <PcSpecTester userPc={userPc} onChangePc={onChangePc} compat={compat} />
 
-            {/* System Requirements (PC / Mac / Linux) */}
             <div className="rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <h3 className="text-sm font-bold text-white">System Requirements</h3>
@@ -270,7 +265,6 @@ export default function GameDetailView({
               )}
             </div>
 
-            {/* Screenshots Gallery */}
             {screenshots.length > 0 && (
               <div className="rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <h3 className="mb-3 text-sm font-bold text-white">
@@ -309,7 +303,6 @@ export default function GameDetailView({
               </div>
             )}
 
-            {/* About the Game */}
             {aboutText && (
               <div className="rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <h3 className="mb-2 text-sm font-bold text-white">About the Game</h3>
@@ -319,9 +312,7 @@ export default function GameDetailView({
               </div>
             )}
 
-            {/* Metadata Grid: Developers, Publishers, Genres, Categories, Packages, Ratings */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {/* Developers, Publishers & Genres */}
               <div className="space-y-3 rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
                   <Tag className="h-4 w-4 text-cyan-400" />
@@ -406,7 +397,6 @@ export default function GameDetailView({
                 </div>
               </div>
 
-              {/* Categories & Content Descriptors */}
               <div className="space-y-3 rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
                   <Layers className="h-4 w-4 text-purple-400" />
@@ -443,7 +433,6 @@ export default function GameDetailView({
                 )}
               </div>
 
-              {/* Package Options & Pricing */}
               <div className="space-y-3 rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
                   <ShoppingBag className="h-4 w-4 text-emerald-400" />
@@ -478,7 +467,6 @@ export default function GameDetailView({
                 )}
               </div>
 
-              {/* Regional Ratings & Languages */}
               <div className="space-y-3 rounded-xl border border-slate-800 bg-[#121824]/95 p-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
                   <Globe className="h-4 w-4 text-sky-400" />

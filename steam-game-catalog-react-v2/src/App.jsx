@@ -3,7 +3,7 @@ import { Bot, Gamepad2, Search } from 'lucide-react';
 import GameListItem from './components/GameListItem';
 import GameDetailView from './components/GameDetailView';
 import ChatBot from './components/ChatBot';
-import { fetchSteamGames } from './services/gamesApi';
+import { fetchGameDetails, fetchSteamGames } from './services/gamesApi';
 import { checkUserPcAgainstGame } from './utils/steamParser';
 
 function isChatbotOnlyUrl() {
@@ -26,6 +26,11 @@ export default function App() {
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState('');
+  const [gameDetails, setGameDetails] = useState(null);
+  const [page, setPage] = useState(0);
+  const [pageInfo, setPageInfo] = useState({ total: 0, totalPages: 1 });
   const [selectedAppId, setSelectedAppId] = useState(null);
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
@@ -55,13 +60,14 @@ export default function App() {
     }
 
     let active = true;
-    fetchSteamGames()
-      .then((list) => {
+    setLoading(true);
+    setError('');
+    fetchSteamGames({ page, size: 20 })
+      .then(({ games: list, total, totalPages }) => {
         if (!active) return;
         setGames(list);
-        if (list.length > 0) {
-          setSelectedAppId(list[0].steam_appid ?? list[0].name);
-        }
+        setPageInfo({ total, totalPages });
+        setSelectedAppId(list[0]?.steam_appid ?? list[0]?.name ?? null);
         setLoading(false);
       })
       .catch((err) => {
@@ -72,7 +78,37 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [chatbotOnly]);
+  }, [chatbotOnly, page]);
+
+  useEffect(() => {
+    const selectedListGame = games.find(
+      (game) => (game.steam_appid ?? game.name) === selectedAppId
+    );
+    const appId = selectedListGame?.steam_appid;
+    if (appId == null) {
+      setGameDetails(null);
+      setDetailError('');
+      setDetailLoading(false);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setGameDetails(null);
+    setDetailError('');
+    setDetailLoading(true);
+    fetchGameDetails(appId, { signal: controller.signal })
+      .then((details) => setGameDetails(details))
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setDetailError(err.message || 'Failed to load game details');
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setDetailLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [games, selectedAppId]);
 
   const handleChangePc = (field, value) => {
     setUserPc((prev) => ({ ...prev, [field]: value }));
@@ -91,10 +127,16 @@ export default function App() {
     });
   }, [games, deferredSearch]);
 
-  const selectedGame = useMemo(() => {
-    if (!selectedAppId) return null;
+  const selectedListGame = useMemo(() => {
+    if (selectedAppId == null) return null;
     return games.find((g) => (g.steam_appid ?? g.name) === selectedAppId) || null;
   }, [games, selectedAppId]);
+
+  const selectedGame =
+    gameDetails &&
+    String(gameDetails.steam_appid) === String(selectedListGame?.steam_appid)
+      ? gameDetails
+      : selectedListGame;
 
   const selectedCompat = useMemo(() => {
     if (!selectedGame) return null;
@@ -139,7 +181,7 @@ export default function App() {
 
           <div className="flex items-center gap-2.5">
             <span className="hidden rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-300 sm:inline-block">
-              {games.length} Games
+              {pageInfo.total} Games
             </span>
 
             <a
@@ -172,7 +214,7 @@ export default function App() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter by game name, genre, studio..."
+              placeholder="Filter this page by game name, genre, studio..."
               className="w-full rounded-xl border border-slate-800 bg-[#0d111a] py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400"
             />
           </div>
@@ -212,10 +254,44 @@ export default function App() {
               })}
             </div>
           )}
+
+          {!loading && !error && pageInfo.totalPages > 1 && (
+            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0d111a] px-3 py-2 text-xs text-slate-400">
+              <button
+                type="button"
+                disabled={page === 0}
+                onClick={() => setPage((current) => Math.max(0, current - 1))}
+                className="rounded-lg px-2 py-1 font-semibold text-slate-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span>
+                Page {page + 1} of {pageInfo.totalPages} · {pageInfo.total} games
+              </span>
+              <button
+                type="button"
+                disabled={page + 1 >= pageInfo.totalPages}
+                onClick={() => setPage((current) => Math.min(pageInfo.totalPages - 1, current + 1))}
+                className="rounded-lg px-2 py-1 font-semibold text-slate-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </aside>
 
         {/* Right Column: Selected Game Details */}
         <section className="lg:col-span-8">
+          {detailLoading && (
+            <div className="mb-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs text-cyan-200">
+              Loading full game details...
+            </div>
+          )}
+          {detailError && (
+            <div className="mb-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs text-rose-300">
+              {detailError}
+            </div>
+          )}
           <GameDetailView
             game={selectedGame}
             userPc={userPc}

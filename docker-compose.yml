@@ -64,5 +64,20 @@ services:
       - games-service
       - game-details-service
 
+  ai-gateway:
+    build:
+      context: ./ai-gateway
+      dockerfile: Dockerfile
+    container_name: ai-gateway
+    ports:
+      - "8084:8084"
+    environment:
+      SERVER_PORT: 8084
+      AI_PROVIDER_API_KEY: ${AI_PROVIDER_API_KEY:-}
+      AI_PROVIDER_BASE_URL: ${AI_PROVIDER_BASE_URL:-https://api.groq.com/openai/v1}
+      AI_PROVIDER_ENDPOINT: ${AI_PROVIDER_ENDPOINT:-/chat/completions}
+      AI_FAST_MODEL: ${AI_FAST_MODEL:-openai/gpt-oss-120b}
+      AI_MAIN_MODEL: ${AI_MAIN_MODEL:-openai/gpt-oss-120b}
+
 volumes:
   mysql-data:

@@ -10,61 +10,7 @@ import {
   Gamepad2,
   ArrowLeft,
 } from 'lucide-react';
-import { SAMPLE_GAMES } from '../data/sampleGames';
-import { cleanSteamHtml } from '../utils/steamParser';
-
-const CHAT_API_ENDPOINT = import.meta.env.VITE_CHAT_API_URL || '/api/v1/chat';
-const USE_BACKEND_CHAT = false; // Set to true when your Spring Boot /api/v1/chat endpoint is live
-
-function findMentionedGame(prompt, fallbackGame) {
-  const q = prompt.toLowerCase();
-  const matched = SAMPLE_GAMES.find((g) => q.includes((g.name || '').toLowerCase()));
-  return matched || fallbackGame || null;
-}
-
-function buildLocalReply(prompt, { selectedGame, userPc }) {
-  const q = prompt.toLowerCase();
-  const target = findMentionedGame(prompt, selectedGame);
-
-  if (q.includes('price') || q.includes('buy') || q.includes('free') || q.includes('cost')) {
-    if (target) {
-      const price = target.is_free
-        ? 'Free to Play'
-        : target.price_overview?.final_formatted || 'Paid';
-      return `${target.name} is listed as ${price}.`;
-    }
-    return SAMPLE_GAMES.map(
-      (g) => `• ${g.name}: ${g.is_free ? 'Free to Play' : g.price_overview?.final_formatted || 'Paid'}`
-    ).join('\n');
-  }
-
-  if (q.includes('linux') || q.includes('mac') || q.includes('platform') || q.includes('windows')) {
-    if (target) {
-      const p = target.platforms || {};
-      return `${target.name} supports — Windows: ${p.windows ? 'Yes' : 'No'}, macOS: ${
-        p.mac ? 'Yes' : 'No'
-      }, Linux: ${p.linux ? 'Yes' : 'No'}.`;
-    }
-    return SAMPLE_GAMES.map((g) => {
-      const p = g.platforms || {};
-      return `• ${g.name}: Win=${p.windows ? 'Yes' : 'No'}, Mac=${p.mac ? 'Yes' : 'No'}, Linux=${
-        p.linux ? 'Yes' : 'No'
-      }`;
-    }).join('\n');
-  }
-
-  if (target) {
-    const minText = cleanSteamHtml(target.pc_requirements?.minimum || '');
-    const pcNote = userPc
-      ? `\n\nYour active test setup: ${userPc.os.toUpperCase()} • ${userPc.ramGb} GB RAM • ${userPc.vramMb} MB VRAM • ${userPc.freeStorageGb} GB free.`
-      : '';
-    return `${target.name} (AppID #${target.steam_appid})\nMinimum PC Requirements:\n${
-      minText || 'Not specified in record'
-    }${pcNote}`;
-  }
-
-  return 'I can help check game requirements, PC compatibility, platforms, and pricing. Mention a game title (like Counter-Strike, Portal 2, or Team Fortress 2) or ask any spec question.';
-}
+import { streamChatResponse } from '../services/chatApi';
 
 export default function ChatBot({
   selectedGame = null,
@@ -102,43 +48,53 @@ export default function ChatBot({
       role: 'user',
       text: trimmed,
     };
+    const assistantId = `${Date.now()}-a`;
 
-    setMessages((prev) => [...prev, userMsg]);
+    setMessages((prev) => [
+      ...prev,
+      userMsg,
+      { id: assistantId, role: 'assistant', text: '' },
+    ]);
     if (textToSend === undefined) setInput('');
     setSending(true);
 
     try {
-      let replyText = '';
-
-      if (USE_BACKEND_CHAT) {
-        const res = await fetch(CHAT_API_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: trimmed,
-            appId: selectedGame?.steam_appid ?? null,
-            userPc,
-          }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          replyText = data.reply || data.message || '';
-        }
+      const context = [];
+      if (selectedGame) {
+        context.push(`Selected game: ${selectedGame.name} (Steam AppID ${selectedGame.steam_appid}).`);
       }
-
-      if (!replyText) {
-        await new Promise((r) => setTimeout(r, 160));
-        replyText = buildLocalReply(trimmed, { selectedGame, userPc });
+      if (userPc) {
+        context.push(
+          `Available PC profile: ${userPc.os}, ${userPc.ramGb} GB RAM, ${userPc.vramMb} MB VRAM, and ${userPc.freeStorageGb} GB free storage. CPU/GPU model and benchmark scores are not set, so compatibility cannot be confirmed from this profile alone.`
+        );
       }
+      const query = context.length ? `${trimmed}\n\n${context.join('\n')}` : trimmed;
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `${Date.now()}-a`,
-          role: 'assistant',
-          text: replyText,
-        },
-      ]);
+      await streamChatResponse({ query, pcSpecs: null }, (message) => {
+        setMessages((prev) =>
+          prev.map((item) =>
+            item.id === assistantId
+              ? { ...item, text: item.text ? `${item.text}\n\n${message}` : message }
+              : item
+          )
+        );
+      });
+    } catch (err) {
+      setMessages((prev) =>
+        prev.map((item) =>
+          item.id === assistantId
+            ? {
+                ...item,
+                text: [
+                  item.text,
+                  `Chat request failed: ${err.message || 'Unable to reach the chat service.'}`,
+                ]
+                  .filter(Boolean)
+                  .join('\n\n'),
+              }
+            : item
+        )
+      );
     } finally {
       setSending(false);
     }

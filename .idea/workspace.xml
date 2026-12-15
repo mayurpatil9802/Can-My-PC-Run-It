@@ -5,12 +5,67 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="63e80360-d7dd-4c41-8122-abaec0d4a826" name="Changes" comment="new Chatbot UI">
+      <change afterPath="$PROJECT_DIR$/ai-gateway/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/AiGatewayApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/config/AiGatewayProperties.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/config/WebClientConfiguration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/controller/AiGatewayController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/controller/ApiExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/model/AiRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/model/AiResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/model/ApiError.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/service/AiGatewayService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/service/ClientRateLimitFilter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/java/com/example/aigateway/service/GatewayException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-gateway/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/ChatbotServiceApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/config/AiGatewayProperties.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/config/ClientConfiguration.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/config/SearchProperties.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/controller/GameController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/AiGatewayRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/AiGatewayResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/ChatRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/GameContext.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/GameRequirements.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/HardwareBenchmark.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/RouterDecision.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/model/UserPcSpecs.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/AiGatewayClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/GameNameMatcher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/GameService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/LLMService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/RouterService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/java/com/example/chatbot/service/WebSearchService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/main/resources/schema.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chatbot-service/src/test/java/com/example/chatbot/service/GameNameMatcherTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/services/chatApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/ChatBot.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/components/ChatBot.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/services/gamesApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/src/services/gamesApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/steam-game-catalog-react-v2/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/steam-game-catalog-react-v2/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/Can-My-PC-Run-It-0.0.1-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/mayur_patil/Documents/code/Can-My-PC-Run-It" value="3NWAqkewlyCYrshVaYWwkf7cf9X" />
+    </persistenceIdMap>
   </component>
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
@@ -36,6 +91,24 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="3M9AghgydBRlITgs67z1fgCYQ7Z" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="ensemble" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+    <option name="version" value="1" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -43,11 +116,13 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Application.CanMyPcRunItApplication.executor&quot;: &quot;Debug&quot;,
+    &quot;Application.ChatbotServiceApplication.executor&quot;: &quot;Debug&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;

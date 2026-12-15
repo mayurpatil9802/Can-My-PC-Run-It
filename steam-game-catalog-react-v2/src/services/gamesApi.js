@@ -1,23 +1,35 @@
-import { SAMPLE_GAMES } from '../data/sampleGames';
-
-// Set to false when fetching directly from your Java Spring Boot backend
-const USE_SAMPLE_DATA = true;
 const API_ENDPOINT = import.meta.env.VITE_GAMES_API_URL || '/api/v1/games';
 
-export async function fetchSteamGames() {
-  if (USE_SAMPLE_DATA) {
-    await new Promise((resolve) => setTimeout(resolve, 150));
-    return SAMPLE_GAMES;
+async function requestJson(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} while requesting ${url}`);
   }
+  return response.json();
+}
 
-  const res = await fetch(API_ENDPOINT);
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} while loading games`);
-  }
-  const data = await res.json();
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data.games)) return data.games;
-  if (Array.isArray(data.content)) return data.content;
-  if (data && typeof data === 'object') return Object.values(data);
-  return [];
+export async function fetchSteamGames({ page = 0, size = 20, signal } = {}) {
+  const url = new URL(API_ENDPOINT, window.location.origin);
+  url.searchParams.set('page', page);
+  url.searchParams.set('size', size);
+
+  const data = await requestJson(url, signal);
+  const games = Array.isArray(data) ? data : data?.games || data?.content || [];
+  return {
+    games,
+    page: Number.isInteger(data?.page) ? data.page : page,
+    size: Number.isInteger(data?.size) ? data.size : size,
+    total: Number.isFinite(data?.total_elements)
+      ? data.total_elements
+      : Number.isFinite(data?.total)
+      ? data.total
+      : games.length,
+    totalPages: Number.isInteger(data?.total_pages)
+      ? data.total_pages
+      : Math.max(1, Math.ceil(games.length / size)),
+  };
+}
+
+export function fetchGameDetails(appId, { signal } = {}) {
+  return requestJson(`${API_ENDPOINT.replace(/\/$/, '')}/${encodeURIComponent(appId)}`, signal);
 }

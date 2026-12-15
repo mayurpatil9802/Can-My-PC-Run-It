@@ -8,12 +8,14 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Can-My-PC-Run-It</name>
-    <description>Multi-module project: games-service, game-details-service, ui-service</description>
+    <description>Multi-module project: games-service, game-details-service, ui-service, chatbot-service</description>
 
     <modules>
         <module>games-service</module>
         <module>game-details-service</module>
         <module>ui-service</module>
+        <module>chatbot-service</module>
+        <module>ai-gateway</module>
     </modules>
 
     <properties>

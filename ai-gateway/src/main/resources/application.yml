@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  application:
+    name: ai-gateway
+
+ai:
+  gateway:
+    provider:
+      base-url: ${AI_PROVIDER_BASE_URL:https://api.groq.com/openai/v1}
+      endpoint: ${AI_PROVIDER_ENDPOINT:/chat/completions}
+      api-key: ${AI_PROVIDER_API_KEY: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}
+      auth-header: ${AI_PROVIDER_AUTH_HEADER:Authorization}
+      auth-prefix: ${AI_PROVIDER_AUTH_PREFIX:Bearer }
+      timeout: ${AI_PROVIDER_TIMEOUT:30s}
+      request-format: ${AI_PROVIDER_REQUEST_FORMAT:OPENAI_CHAT}
+    models:
+      fast: ${AI_FAST_MODEL:openai/gpt-oss-120b}
+      main: ${AI_MAIN_MODEL:openai/gpt-oss-120b}
+    rate-limit:
+      max-requests: ${AI_RATE_LIMIT_MAX_REQUESTS:60}
+      window: ${AI_RATE_LIMIT_WINDOW:1m}

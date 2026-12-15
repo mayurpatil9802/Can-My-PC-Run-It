@@ -9,11 +9,11 @@ Includes:
 ## Run Locally
 
 ```bash
-unzip steam-game-catalog-react-v3.zip
-cd steam-game-catalog-react-v3
 npm install
 npm run dev
 ```
 
 - Full Catalog + Drawer: `http://localhost:5173/`
 - Chatbot Only URL: `http://localhost:5173/#/chatbot`
+
+The UI requests game pages from `GET /api/v1/games?page=0&size=20`, loads the selected game's full record from `GET /api/v1/games/{appid}`, and streams chat from `POST /api/chat`. Vite proxies these paths to the games service on port `8081` and chatbot service on port `8083`. Start both services before using the catalog or chat. Override the browser API paths with `VITE_GAMES_API_URL` or `VITE_CHAT_API_URL` when needed.

@@ -15,7 +15,9 @@ public class ClientConfiguration {
     }
 
     @Bean
-    WebClient searchWebClient() {
-        return WebClient.builder().build();
+    WebClient searXNGWebClient(SearXNGProperties properties) {
+        return WebClient.builder()
+                .baseUrl(properties.baseUrl())
+                .build();
     }
 }

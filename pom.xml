@@ -8,7 +8,7 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Can-My-PC-Run-It</name>
-    <description>Multi-module project: games-service, game-details-service, user-service, ui-service, chatbot-service</description>
+    <description>Multi-module project: games-service, game-details-service, user-service, ui-service, chatbot-service, searxng-manager-service, ai-gateway</description>
 
     <modules>
         <module>games-service</module>
@@ -16,6 +16,7 @@
         <module>user-service</module>
         <module>ui-service</module>
         <module>chatbot-service</module>
+        <module>searxng-manager-service</module>
         <module>ai-gateway</module>
     </modules>
 

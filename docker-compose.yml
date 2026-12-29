@@ -1,3 +1,8 @@
+x-database-environment: &database-environment
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-Can_My_PC_Run_It}?useSSL=false&serverTimezone=UTC
+  SPRING_DATASOURCE_USERNAME: ${MYSQL_USERNAME:-root}
+  SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+
 services:
   mysql:
     image: mysql:8.0
@@ -22,9 +27,7 @@ services:
     ports:
       - "127.0.0.1:8081:8081"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-Can_My_PC_Run_It}?useSSL=false&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      <<: *database-environment
       GAMES_APPID_DATA_PATH: /data/games_appid.json
     volumes:
       - ./games_appid.json:/data/games_appid.json:ro
@@ -39,9 +42,7 @@ services:
     ports:
       - "127.0.0.1:8082:8082"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-Can_My_PC_Run_It}?useSSL=false&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      <<: *database-environment
     depends_on:
       mysql:
         condition: service_healthy
@@ -56,9 +57,7 @@ services:
       - "127.0.0.1:8085:8085"
     environment:
       SERVER_PORT: 8085
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-Can_My_PC_Run_It}?useSSL=false&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      <<: *database-environment
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
     depends_on:
       mysql:
@@ -69,7 +68,7 @@ services:
       context: ./ui-service
       dockerfile: Dockerfile
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8086:8080"
     depends_on:
       - games-service
       - game-details-service
@@ -88,6 +87,32 @@ services:
       AI_FAST_MODEL: ${AI_FAST_MODEL:-openai/gpt-oss-120b}
       AI_MAIN_MODEL: ${AI_MAIN_MODEL:-openai/gpt-oss-120b}
 
+  searxng-manager-service:
+    build:
+      context: ./searxng-manager-service
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8087:8087"
+    environment:
+      SERVER_PORT: 8087
+      SEARXNG_DOCKER_COMPOSE_DIRECTORY: /app/searxng
+      SEARXNG_DOCKER_NETWORK: can-my-pc-run-it-searxng-access
+      SEARXNG_UPSTREAM_BASE_URL: http://can-my-pc-run-it-searxng:8080
+      SEARXNG_DOCKER_EXECUTABLE: docker
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${PWD}/searxng:/app/searxng
+    networks:
+      - default
+      - searxng-access
+    stop_grace_period: 50s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8087/internal/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   chatbot-service:
     build:
       context: ./chatbot-service
@@ -96,16 +121,16 @@ services:
       - "127.0.0.1:8083:8083"
     environment:
       SERVER_PORT: 8083
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-Can_My_PC_Run_It}?useSSL=false&serverTimezone=UTC
-      SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      <<: *database-environment
       AI_GATEWAY_BASE_URL: http://ai-gateway:8084
-      SERPER_API_KEY: ${SERPER_API_KEY:-}
+      SEARXNG_MANAGER_BASE_URL: http://searxng-manager-service:8087
     depends_on:
       mysql:
         condition: service_healthy
       ai-gateway:
         condition: service_started
+      searxng-manager-service:
+        condition: service_healthy
 
   frontend:
     build:
@@ -120,3 +145,7 @@ services:
 
 volumes:
   mysql-data:
+
+networks:
+  searxng-access:
+    name: can-my-pc-run-it-searxng-access

@@ -5,7 +5,9 @@
     <file url="file://$PROJECT_DIR$/chatbot-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/game-details-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/games-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/searxng-manager-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/ui-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/user-service/src/main/java" charset="UTF-8" />
   </component>
 </project>

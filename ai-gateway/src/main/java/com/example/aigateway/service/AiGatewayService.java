@@ -28,6 +28,16 @@ public class AiGatewayService {
     }
 
     public Mono<AiResponse> generate(AiRequest request) {
+        String apiKey = properties.provider().apiKey();
+        if (apiKey == null || apiKey.isBlank()) {
+            return Mono.error(new GatewayException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "provider_not_configured",
+                    "AI provider API key is not configured. Set AI_PROVIDER_API_KEY in the repository .env file or process environment.",
+                    false,
+                    null));
+        }
+
         String modelAlias = request.model() == null ? "main" : request.model();
         String providerModel = switch (modelAlias) {
             case "fast" -> properties.models().fast();

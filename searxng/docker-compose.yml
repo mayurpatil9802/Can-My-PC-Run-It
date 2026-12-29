@@ -1,0 +1,17 @@
+name: can-my-pc-run-it-searxng
+
+services:
+  searxng:
+    image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
+    container_name: can-my-pc-run-it-searxng
+    restart: unless-stopped
+    ports:
+      - "${SEARXNG_HOST:-127.0.0.1}:${SEARXNG_PORT:-9080}:8080"
+    env_file:
+      - ./.env
+    volumes:
+      - ./settings.yml:/etc/searxng/settings.yml:ro
+      - searxng-data:/var/cache/searxng
+
+volumes:
+  searxng-data:

@@ -6,11 +6,21 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="chatbot-service" />
         <module name="game-details-service" />
+        <module name="searxng-manager-service" />
         <module name="ai-gateway" />
+        <module name="user-service" />
         <module name="games-service" />
         <module name="ui-service" />
+      </profile>
+      <profile name="Annotation profile for Can-My-PC-Run-It" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar" />
+        </processorPath>
+        <module name="chatbot-service" />
       </profile>
     </annotationProcessing>
   </component>
@@ -21,7 +31,9 @@
       <module name="chatbot-service" options="-parameters" />
       <module name="game-details-service" options="-parameters" />
       <module name="games-service" options="-parameters" />
+      <module name="searxng-manager-service" options="-parameters" />
       <module name="ui-service" options="-parameters" />
+      <module name="user-service" options="-parameters" />
     </option>
   </component>
 </project>
